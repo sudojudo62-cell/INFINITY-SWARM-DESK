@@ -1,67 +1,24 @@
-# ChatGPT Bot 2.0
+# Infinity Swarm Desk
 
-A responsive front-end recreation of the supplied dark, mono/terminal-style dashboard.
-
-## What is included
-
-- ChatGPT Bot 2.0 branding
-- 12-segment radial planning/check visualization
-- Monthly revenue curve
-- Four headline metrics
-- Six workflow cards
-- Root → Offer → Surface → Hunt → Clock workflow
-- Interactive planner button
-- Stage tabs
-- Mobile responsive layout
-- An ALPINE-inspired graph-state object in `app.js`
+A static event-market dashboard with public Polymarket and Kalshi market data and a local paper-trading simulator.
 
 ## Run
 
-No build system is required.
-
-1. Extract the ZIP.
-2. Open `index.html` in a browser.
-
-For a local server:
+No build system or package install is required. Serve the `chatgpt_bot_2_0` directory:
 
 ```bash
+cd chatgpt_bot_2_0
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080`.
+Open `http://localhost:8080`. The app requests public market data directly from Polymarket's Gamma API and Kalshi's public market API. The browser needs network access and the APIs must permit cross-origin requests; feed failures are displayed in the dashboard.
 
-## Important
+## Paper trading
 
-This is a UI prototype, not a live trading system and it does not execute trades, access brokerage accounts, or claim real revenue. Replace the demo metrics with verified market/account data through a backend before using it for financial operations.
+- The simulated account starts with $10,000 and is stored in this browser's local storage.
+- Select a paper stake and simulate buying YES or NO at the displayed ask.
+- Open positions are marked using the displayed bid; closing a position realizes the simulated P&L.
+- Reset clears the local paper wallet and its trade history after a confirmation prompt.
+- Prices and market availability can change between refreshes; this prototype does not model queue priority, fees, slippage, or settlement.
 
-## Suggested production architecture
-
-Frontend:
-- React + TypeScript
-- SVG/Canvas visualization
-- WebSocket market stream
-
-Backend:
-- Node/NestJS
-- PostgreSQL
-- Redis
-- Auth/RBAC
-- Audit log
-
-Planning engine:
-- Graph/state representation
-- Candidate generation
-- Constraint checking
-- Path validation
-- Backtracking/replanning
-- Tool/API execution layer
-
-Trading safety:
-- paper-trading mode first
-- explicit risk limits
-- max position/notional
-- max daily loss
-- slippage limits
-- kill switch
-- idempotent order handling
-- exchange/broker reconciliation
+This is not a live trading client. It has no exchange credentials, wallet connection, or real-money order submission. The displayed data and simulated results are not investment advice or evidence that any strategy is profitable.
